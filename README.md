@@ -1,15 +1,48 @@
 # wasmr: WebAssembly Interpreter and Runtime in Odin
 
-A clean, modular WebAssembly (Wasm) bytecode interpreter and runtime engine written entirely in **Odin**.
+> **Location:** [`wasmr/`](file:///Users/prakash/Documents/Repositories/projects/wasmr)  
+> **Stack:** Pure Odin  
+> **Roadmap:** [`wasmr/plans/ROADMAP.md`](plans/ROADMAP.md)
 
-## Capabilities
+---
 
-- Interprets Wasm binary modules (`.wasm`) following the WebAssembly Core Specification.
-- Host function import bindings (`host_print_i32`, `host_print_i64`, `host_print_f32`).
-- Memory bounds checking and stack validation.
+## 1. Overview
 
-## Building & Running
+`wasmr` is a clean, modular WebAssembly (`.wasm`) bytecode interpreter and runtime engine written entirely in **Odin**, designed for embedding, host-function bridging, and deterministic execution without external C/Rust dependencies.
+
+---
+
+## 2. Architecture & Directory Structure
+
+```text
+wasmr/
+├── main.odin      # CLI entrypoint & sample Wasm runner
+├── wasm/          # Modular binary decoder, stack VM, linear memory, and host bindings
+├── plans/         # Architecture roadmap & multi-phase execution specs
+└── bin/           # Compiled native binary (bin/wasmr)
+```
+
+---
+
+## 3. Capabilities
+
+- **Binary Module Decoder**: Parses `.wasm` magic/version headers and core sections (`Type`, `Import`, `Function`, `Table`, `Memory`, `Global`, `Export`, `Start`, `Element`, `Code`, `Data`).
+- **Host Function Imports**: Supports host-call bindings such as `host_print_i32`, `host_print_i64`, and `host_print_f32`.
+- **Safety Invariants**: Linear memory bounds checking and operand stack validation.
+
+---
+
+## 4. Building, Running & Testing
 
 ```bash
+# Build via monorepo manager
+go run scripts/manage.go build -target wasmr
+
+# Or build & run directly with Odin
+cd wasmr
+odin build . -file:main.odin -out:bin/wasmr -o:speed
 odin run main.odin -file
+
+# Run unit tests
+odin test wasm -define:ODIN_TEST_THREADS=1
 ```
