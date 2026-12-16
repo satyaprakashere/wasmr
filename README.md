@@ -57,3 +57,18 @@ odin test wasm -define:ODIN_TEST_THREADS=1
 | **Where Competitors Excel** | Cranelift/LLVM JIT speed and full WASI preview2 |
 | **Our Sovereign Advantage** | Modular, inspectable Odin WebAssembly bytecode interpreter & runtime |
 | **Next Gap-Closing Targets** | Register-VM fast path, fuel metering, and WASIX socket host functions |
+
+---
+
+## 🧠 Cognitive Architecture (सांख्य एवं वेदान्त)
+
+Aligned with [samkhya_vedanta_cognitive_architecture_directive.md](../plans/active/samkhya_vedanta_cognitive_architecture_directive.md):
+
+| Layer / Faculty | Role in `wasmr/` |
+| :--- | :--- |
+| **अन्तःकरण: बुद्धि / महत्** | Wasm opcode validator, stack-type verifier, and dispatch decoder |
+| **अन्तःकरण: अहङ्कार** | Linear memory bounds isolate and host-import capability boundary |
+| **अन्तःकरण: मनस्** | Instruction pointer fetch-decode-execute loop and call-frame stack |
+| **अन्तःकरण: चित्त** | Linear memory buffer, global table, and module section store |
+| **बाह्यकरण (ज्ञानेन्द्रिय / कर्मेन्द्रिय)** | `.wasm` binary parser & host imports (ingress) → host exports & memory writes (egress) |
+| **पञ्चकोश** | **अन्नमय** (linear memory pages & value stack) → **प्राणमय** (interpreter loop & fuel ticks) → **मनोमय** (WASI host call routing) → **विज्ञानमय** (Wasm validation invariants) → **आनन्दमय** (halted/verified execution) |
